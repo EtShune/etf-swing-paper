@@ -1,0 +1,45 @@
+strategy_id: p3b01
+timezone: America/New_York
+data_feed: iex
+lookback_days: 400
+
+paths:
+  logs_dir: logs
+  state_dir: state
+  events_log: logs/bot_events.jsonl
+  drift_report_log: logs/drift_report.jsonl
+  order_ledger: state/order_ledger.json
+
+strategy:
+  horizons: [20, 60, 120, 252]
+  allow_short: false
+  vol_ewma_span: 20
+  bars_per_year: 252.0
+  vol_floor: 0.05
+  target_annual_vol: 0.10
+  max_single_weight: 0.50
+  max_gross_exposure: 0.98
+  rebalance_deadband: 0.10
+  min_trade_notional: 100.0
+  sector_weighting: equal_sector
+
+execution:
+  order_type: market
+  time_in_force: day
+
+universe:
+  - symbol: SPY
+    sector: equities
+    sector_weight: 0.125
+  - symbol: QQQ
+    sector: equities
+    sector_weight: 0.125
+  - symbol: GLD
+    sector: metals
+    sector_weight: 0.25
+  - symbol: DBC
+    sector: commodities
+    sector_weight: 0.25
+  - symbol: IEF
+    sector: rates
+    sector_weight: 0.25

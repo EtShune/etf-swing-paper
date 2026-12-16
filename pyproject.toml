@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etf-swing-paper"
+version = "0.1.0"
+description = "Daily ETF paper-trading bot implementing the frozen P3B_01 Long-Flat TSMOM strategy on Alpaca Paper Trading."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alpaca-py>=0.30.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+etf-swing-paper = "etf_swing_paper.run_daily:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
